@@ -9,7 +9,9 @@ import 'notices_state.dart';
 
 part 'notices_controller.g.dart';
 
-@riverpod
+Duration? noRetry(int retryCount, Object error) => null;
+
+@Riverpod(retry: noRetry)
 class NoticesController extends _$NoticesController {
   NoticesRepository get _repo => ref.read(noticesRepositoryProvider);
 
@@ -41,17 +43,17 @@ class NoticesController extends _$NoticesController {
       state = AsyncData(
         current == null
             ? NoticesState(
-                notices: result.notices,
-                serverTime: result.serverTime,
-              )
+          notices: result.notices,
+          serverTime: result.serverTime,
+        )
             : current.copyWith(
-                notices: result.notices,
-                serverTime: result.serverTime,
-              ),
+          notices: result.notices,
+          serverTime: result.serverTime,
+        ),
       );
-    } on NoticesFailure {
+    } on NoticesFailure catch (e, st) {
       if (!ref.mounted) return;
-      _emit(const NoticeEvent(NoticeEventKind.refreshFailed));
+      state = AsyncError(e, st);
     }
   }
 

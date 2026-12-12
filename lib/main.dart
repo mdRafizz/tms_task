@@ -19,6 +19,7 @@ Future<void> main() async {
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
       child: ProviderScope(
+        retry: (retryCount, error) => null,
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
         child: const NoticeApp(),
       ),

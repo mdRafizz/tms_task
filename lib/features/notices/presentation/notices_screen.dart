@@ -68,7 +68,9 @@ class NoticesScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: async.when(
+      body: async.isLoading
+          ? const NoticesSkeleton()
+          : async.when(
         loading: () => const NoticesSkeleton(),
         error: (err, stack) => ErrorView(onRetry: controller.reload),
         data: (state) => _Body(state: state),
