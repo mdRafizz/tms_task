@@ -1,0 +1,53 @@
+{
+  "app_title": "Notice 101",
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new": "New",
+    "attachment": "Attachment"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "time": {
+    "just_now": "Just now",
+    "min_ago": "{} min ago",
+    "h_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "states": {
+    "loading": "Loading notices",
+    "empty_title": "No notices yet",
+    "empty_body": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_body": "No unread notices right now.",
+    "category_empty_title": "Nothing here",
+    "category_empty_body": "No notices in this category yet.",
+    "error_title": "Couldn't load notices",
+    "error_body": "Check your connection and try again."
+  },
+  "actions": {
+    "retry": "Retry",
+    "switch_language": "Change language"
+  },
+  "snack": {
+    "mark_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't refresh notices"
+  },
+  "debug": {
+    "title": "Debug switches",
+    "fail_load": "Fail next load",
+    "fail_save": "Fail next save",
+    "empty": "Return an empty list"
+  }
+}
